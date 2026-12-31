@@ -15,7 +15,7 @@ services:
     networks: [zapnet]
 
   zap:
-    image: ghcr.io/zaproxy/zaproxy:stable
+    image: zaproxy/zap-stable:latest
     command: ["zap-webswing.sh"]
     ports:
       - "8080:8080"

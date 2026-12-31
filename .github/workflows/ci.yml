@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  smoke-test:
+    name: Build and start the lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker compose up --build --detach
+      - name: Check that every site answers
+        run: |
+          for site in spider-site:8081 handgun-site:8082 juice-shop:8083 dvwa:8084 mock-api:8085 bwapp:8086 zap:8080/zap/; do
+            url="http://localhost:${site#*:}"
+            if curl --silent --fail --location --output /dev/null \
+              --retry 30 --retry-delay 3 --retry-all-errors --max-time 10 "$url"; then
+              echo "ok    ${site%%:*}"
+            else
+              echo "::error::${site%%:*} did not answer at $url"; failed=1
+            fi
+          done
+          exit "${failed:-0}"
+      - if: failure()
+        run: docker compose ps --all; docker compose logs --tail 30
