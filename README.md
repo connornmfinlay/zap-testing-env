@@ -1,5 +1,7 @@
 # Security Lab with ZAP, Nginx Test Sites, and Vulnerable Apps
 
+[![CI](https://github.com/connornmfinlay/zap-testing-env/actions/workflows/ci.yml/badge.svg)](https://github.com/connornmfinlay/zap-testing-env/actions/workflows/ci.yml) · [See it on my portfolio](https://connornmfinlay.github.io/projects/#zap-testing-env)
+
 ## Overview
 This project spins up a self-contained lab for experimenting with **web application security testing** using [OWASP ZAP](https://www.zaproxy.org/).
 It launches multiple websites and APIs in Docker on a shared network (`zapnet`) so you can run **traditional/AJAX spiders** and **active scans**.
@@ -169,3 +171,9 @@ docker compose down --remove-orphans
 	•	Spider and handgun test sites: MIT (this repository).
 	•	ZAP, Juice Shop, DVWA, and bWAPP: their respective open-source licenses.
 ---
+
+## Related projects
+
+- [htb-alt](https://github.com/connornmfinlay/htb-alt): self-hosted pentest range
+- [agentwatch](https://github.com/connornmfinlay/agentwatch): monitoring and guardrails for AI coding agents
+- [Portfolio](https://connornmfinlay.github.io/) and [CV](https://connornmfinlay.github.io/cv/)
